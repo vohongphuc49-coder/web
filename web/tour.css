@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+:root {
+    --main-color: #0ae3fb;
+}
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Open Sans", sans-serif;
+ }
+ ul {
+    list-style: none;
+ }
+ a {
+    text-decoration: none;
+ }
+.video-container {
+    height: 100vh;
+    width: 100vw;
+}
+.video-container video { 
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+header {
+    position: relative;
+}
+.header-top i {
+    position: fixed;
+    margin: 12px;
+    font-size: 35px;
+    color :var(--main-color);
+    cursor: pointer;
+    z-index: 1;
+}
+.header-top ul {
+    position: fixed;
+    right: 0;
+    width: 300px;
+    height: 100vh;
+    padding: 150px 0 0 50px;
+    background-color: var(--main-color);
+    display: none;
+    opacity: 0;
+    z-index: 1;
+    background: none;
+
+}
+.header-top ul.active {
+    display: block;
+    opacity: 1;
+}
+.header-top ul li{
+    margin-bottom: 20px ;
+    font-size: 20px;
+    cursor: pointer;
+    animation: fade 0.3s linear backwards;
+    animation-delay: calc(0.3S * var(--x));
+}
+@keyframes fade {
+    0%{
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+}
+.header-top ul li a {
+    display: block;
+    background-color: var(--main-color);
+    padding: 12px;
+    transition: all 0.3s ease;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    color: #fff;
+}
+.header-top ul li a:hover {
+    background-color: #0af9b9;
+}
+.header-content{
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-height: 100vh;
+    background-color: rgba(rgb(2, 248, 252), rgb(16, 227, 16), rgb(255, 119, 0), 0.1);
+    padding: 150px 50px 0 50px;
+    text-align: center;
+    width: 400px;
+}
+.header-content> h1 {
+    color: var(--main-color);
+}
+.header-content> p {
+    color: var(--main-color);
+}
+form {
+    padding: 30px 12px;
+    background-color: #fff;
+    margin-top: 30px;
+}
+form h1 {
+    color:  #1e1c1cdd;
+    font-size: 30px;
+}
+form select,input {
+    width: 100%;
+    height: 40px;
+    padding-left: 12px;
+    outline: none;
+    background-color: #dddd;
+}
+form p {
+    text-align: left;
+    color: var(--main-color);
+    margin: 8px 0 3px;
+}
+form button {
+    height: 40px;
+    width: 180px;
+    background-color: turquoise;
+    color: #ffff;
+    margin-top: 25px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+form button:hover {
+    background-color: transparent ;
+    border: 2px solid #0ae3fb;
+    color: var(--main-color);
+}
+
+.nice-place {
+    padding: 100px 0;
+}
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.container {
+    max-width: 1024;
+    margin: auto;
+}
+.nice-place-item {
+    width: 30%;
+    height: 400px;
+    position: relative;
+    overflow: hidden;
+}
+.nice-place-item:hover .nice-place-text {
+    transform: translateX(0%);
+    
+}                                       
+.nice-place-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+}
+.nice-place-text {
+    position: absolute;   
+    width: 100%;
+    height: 200px;
+    bottom: 0;
+    padding: 12px;
+    background: linear-gradient( to right, rgba(31, 31, 31, 0), rgba(555,15,25,255)) ;
+    transform: translateX(-100%);
+    transition: all 0.5s ease;
+}
+.nice-place h1 {
+    text-align: center;
+    margin-bottom: 50px;
+    color: var(--main-color);
+    position: relative;
+}
+.nice-place-text h2 {
+    color: #ffff;
+}
+.nice-place-text i {
+    color: rgb(237, 249, 0);
+}
+.nice-place-text p {
+    color: #ffff;
+    margin: 10px 0;
+}
+.nice-place-text button {
+    height: 30px;
+    width: 100px;
+    background-color: var(--main-color);
+    border: none;
+    color: #ffff;
+    cursor: pointer;
+    border-radius: 5px; 
+    transition: all 0.3s ease;
+}                      
+.nice-place-text button:hover {
+    background-color: tomato;
+    transition: all 0.3s ease;
+}         
+.nice-place h1::before {
+    position: absolute;
+    content: "";
+    height: 6px;
+    width: 130px;
+    background-color: var(--main-color);
+    border-radius: 5px;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.nice-place h1::after {
+    position: absolute;
+    content: "\2665";
+    height: 20px;
+    width: 40px;
+    color: red;
+    background-color: #ffff;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+} 
